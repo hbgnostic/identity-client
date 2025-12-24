@@ -74,7 +74,10 @@ npm install
 
 ### Generate Your Identity
 
-On first run, a cryptographic seed will be automatically generated and saved to `seed.bin`.
+On **first run**, the identity client will automatically:
+1. Generate a cryptographic seed (32 random bytes)
+2. Save it to `seed.bin` in the current directory
+3. Derive your identity's public key
 
 To view your public key:
 
@@ -82,7 +85,12 @@ To view your public key:
 npx ts-node identity.ts
 ```
 
-This will display your identity's public key.
+This will:
+- Create `seed.bin` if it doesn't exist (first time only)
+- Display your identity's public key
+- Show a demo signature
+
+**Important**: Your identity is now tied to `seed.bin`. Keep it safe! Losing this file means losing your identity permanently.
 
 ---
 
