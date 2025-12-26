@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSV Identity Client - Technical Specification | Traceport</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-white: #F2F6F7;
+            --color-light-teal: #C9E5E9;
+            --color-teal: #019AA8;
+            --color-dark-blue: #16243E;
+            --font-family: 'DM Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--color-dark-blue);
+            background-color: var(--color-white);
+        }
+
+        .header {
+            background-color: var(--color-dark-blue);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-family);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+            letter-spacing: 0.02em;
+        }
+
+        .logo-accent {
+            color: var(--color-teal);
+        }
+
+        .header-badge {
+            background-color: var(--color-teal);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--color-light-teal) 0%, var(--color-white) 100%);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: -200px;
+            top: -200px;
+            width: 600px;
+            height: 600px;
+            border: 80px solid rgba(1, 154, 168, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: var(--color-teal);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.875rem;
+            color: var(--color-dark-blue);
+            opacity: 0.8;
+        }
+
+        .hero-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family);
+            font-weight: 700;
+            color: var(--color-dark-blue);
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--color-teal);
+        }
+
+        h3 {
+            font-size: 1.375rem;
+            margin: 2rem 0 1rem;
+            color: var(--color-dark-blue);
+        }
+
+        h4 {
+            font-size: 1.125rem;
+            margin: 1.5rem 0 0.75rem;
+            color: var(--color-teal);
+        }
+
+        p {
+            margin-bottom: 1.25rem;
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--color-dark-blue);
+        }
+
+        a {
+            color: var(--color-teal);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--color-teal);
+        }
+
+        ul, ol {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        li::marker {
+            color: var(--color-teal);
+        }
+
+        code {
+            font-family: 'Monaco', 'Consolas', 'Courier New', monospace;
+            font-size: 0.875em;
+            background-color: var(--color-light-teal);
+            color: var(--color-dark-blue);
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+        }
+
+        pre {
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+            font-size: 0.875rem;
+        }
+
+        .hljs-keyword { color: #82AAFF; }
+        .hljs-string { color: #C3E88D; }
+        .hljs-comment { color: #546E7A; }
+        .hljs-number { color: #F78C6C; }
+        .hljs-built_in { color: #FFCB6B; }
+        .hljs-function { color: #82AAFF; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9375rem;
+        }
+
+        th {
+            background-color: var(--color-dark-blue);
+            color: white;
+            font-weight: 500;
+            text-align: left;
+            padding: 1rem;
+        }
+
+        td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid var(--color-light-teal);
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(201, 229, 233, 0.3);
+        }
+
+        tr:hover {
+            background-color: var(--color-light-teal);
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-teal), var(--color-light-teal));
+            margin: 3rem 0;
+        }
+
+        .callout {
+            background-color: var(--color-light-teal);
+            border-left: 4px solid var(--color-teal);
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .callout-warning {
+            background-color: #FFF4E5;
+            border-left-color: #FF9800;
+        }
+
+        .callout-impl {
+            background-color: #E8F4FD;
+            border-left-color: #2196F3;
+        }
+
+        .callout p:last-child {
+            margin-bottom: 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark-blue);
+        }
+
+        .footer {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-family);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+
+        .footer-logo .logo-accent {
+            color: var(--color-teal);
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.875rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            pre {
+                padding: 1rem;
+                font-size: 0.8rem;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media print {
+            .header, .footer {
+                display: none;
+            }
+
+            .hero {
+                background: none;
+                padding: 1rem 0;
+            }
+
+            .main-content {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Learn <span class="logo-accent">BSV</span></div>
+            <span class="header-badge">Technical Specification</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>BSV Identity Client</h1>
+            <p class="hero-subtitle">Educational Demo: Cryptographic Challenge-Response Authentication</p>
+            <div class="hero-meta">
+                <span><strong>Version:</strong> 1.1</span>
+                <span><strong>Last Updated:</strong> 2025-12-25</span>
+                <span><strong>Compatibility:</strong> @bsv/sdk ^1.9.29</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <h2>Overview</h2>
+        <p>The BSV Identity Client is a command-line educational tool that demonstrates cryptographic challenge-response authentication using Bitcoin SV (BSV). It uses BRC-77 signed messages to prove control of a private key without requiring on-chain transactions.</p>
+        
+        <p><strong>Purpose</strong>: Educational demonstration for developers learning about:</p>
+        <ul>
+            <li>Challenge-response authentication</li>
+            <li>Proof of private-key control</li>
+            <li>BRC-77 signed message format</li>
+        </ul>
+
+        <p><strong>What "authentication" means here</strong>: Proving control of a private key by signing a fresh, application-generated challenge. The application verifies the signature to confirm the user controls the corresponding private key. This is proof of key control, nothing more.</p>
+
+        <div class="callout callout-warning">
+            <p><strong>Status</strong>: Educational only — not production-ready. Seed storage is unencrypted.</p>
+        </div>
+
+        <hr>
+
+        <h2>Try It Yourself</h2>
+
+        <p>The best way to understand this authentication model is to experience it firsthand. Try these live demo applications:</p>
+
+        <h3>Live Demo Applications</h3>
+        <ul>
+            <li><strong><a href="https://hbgnostic.github.io/SubstackGuide-BSV/" target="_blank">Substack Guide - BSV</a></strong><br>
+            A practical demonstration of challenge-response authentication</li>
+            <li><strong><a href="https://hbgnostic.github.io/birthday-countdown-with-identity/" target="_blank">Birthday Countdown with Identity</a></strong><br>
+            Interactive demo showing how apps can authenticate users cryptographically</li>
+        </ul>
+
+        <h3>Set Up Your Own Identity Client</h3>
+        <p>To sign in to the demo apps above, you'll need the BSV Identity Client running locally:</p>
+
+        <ol>
+            <li><strong>Get the client</strong>: Visit the <a href="https://github.com/hbgnostic/identity-client" target="_blank">BSV Identity Client repository</a></li>
+            <li><strong>Install dependencies</strong>: <code>npm install</code></li>
+            <li><strong>Run the client</strong>: <code>npx ts-node identity.ts</code></li>
+            <li><strong>Follow the prompts</strong> to sign challenge messages from the demo apps</li>
+        </ol>
+
+        <p>The README in the repository provides complete setup instructions.</p>
+
+        <hr>
+
+        <h2>What BRC-77 Is (and Is Not)</h2>
+        
+        <p>BRC-77 defines a <strong>self-contained signed message format</strong>. It specifies how a message, signature, and public key are packaged together so that anyone can verify the signature without needing external information.</p>
+
+        <h3>BRC-77 Defines</h3>
+        <ul>
+            <li>A binary wire format for signed messages</li>
+            <li>How the public key, signature, and message are structured</li>
+            <li>How to verify a signed message</li>
+        </ul>
+
+        <h3>BRC-77 Does NOT Define</h3>
+        <ul>
+            <li>Key generation or key derivation</li>
+            <li>Seed handling or storage</li>
+            <li>Authentication flows or challenge generation</li>
+            <li>Transport encoding (base64, hex, etc.)</li>
+        </ul>
+
+        <div class="callout">
+            <p>BRC-77 is a <strong>message format specification</strong>. Everything else in this demo — key derivation, seed files, CLI commands, base64 encoding — are implementation choices made for this educational tool, not BRC-77 requirements.</p>
+        </div>
+
+        <hr>
+
+        <h2>What This Demo Is NOT</h2>
+        <p>This demonstration is intentionally limited in scope. It proves cryptographic key control only.</p>
+
+        <p><strong>Out of Scope</strong>:</p>
+        <ul>
+            <li><strong>User Accounts</strong>: No username, email, or persistent user records</li>
+            <li><strong>Identity Verification</strong>: No proof of legal identity or real-world person</li>
+            <li><strong>Authorization</strong>: No permissions, roles, or access control</li>
+            <li><strong>Payments</strong>: No bitcoin transfers, no on-chain activity</li>
+        </ul>
+
+        <p>These are higher-level concerns that can be layered on top of cryptographic authentication. This tool demonstrates the foundational primitive only.</p>
+
+        <hr>
+
+        <h2>Architecture: No Server-Side Authentication Secrets</h2>
+        <p>This authentication model differs structurally from traditional login systems.</p>
+
+        <h3>What the Application Does NOT Store</h3>
+        <ul>
+            <li><strong>No passwords</strong>: Users do not create or provide passwords</li>
+            <li><strong>No password hashes</strong>: Nothing to hash and store</li>
+            <li><strong>No shared secrets</strong>: No pre-shared keys or recovery codes</li>
+        </ul>
+
+        <h3>How Authentication Works</h3>
+        <ol>
+            <li>Application generates a fresh challenge (nonce)</li>
+            <li>User signs the challenge with their private key (client-side)</li>
+            <li>User returns the signed message to the application</li>
+            <li>Application verifies the signature</li>
+            <li>If valid, the user has proven control of that private key</li>
+        </ol>
+
+        <div class="callout">
+            <p><strong>Key point</strong>: The private key never leaves the user's identity client. The application never receives or stores it. The application only verifies signatures.</p>
+        </div>
+
+        <h3>Security Consideration: Binding to Expected Identity</h3>
+        <p>Because BRC-77 messages are self-contained, verification confirms "this is a valid signature" but not "this is from the user I expected." For stronger security, applications should:</p>
+        <ol>
+            <li>Have users register their public key in advance</li>
+            <li>After verification, check that the public key in the signed message matches the registered key</li>
+        </ol>
+        <p>This demo does not implement pre-registration — it accepts any valid signature. Production systems should bind authentication to a known identity.</p>
+
+        <hr>
+
+        <h2>Authentication Flow</h2>
+
+<pre><code>┌──────────────┐                      ┌──────────────────┐
+│  Application │                      │ Identity Client  │
+└──────┬───────┘                      └────────┬─────────┘
+       │                                       │
+       │  1. Generate challenge                │
+       │     "Sign in: [timestamp]"            │
+       ├───────────────────────────────────────▶
+       │                                       │
+       │  2. User signs challenge              │
+       │                                       │
+       │  3. Return signed message             │
+       ◀───────────────────────────────────────┤
+       │                                       │
+       │  4. Verify signature                  │
+       │     (optionally check public key      │
+       │      matches expected identity)       │
+       │                                       │
+       │  5. Authentication complete           │
+       │     (user proved key control)         │
+       │                                       │</code></pre>
+
+        <p>The signed message contains everything needed for verification: the public key, the signature, and the original message. The verifier does not need any external information.</p>
+
+        <hr>
+
+        <h2>BRC-77 Wire Format</h2>
+        <p>BRC-77 defines a binary structure:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Offset</th>
+                    <th>Length</th>
+                    <th>Field</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>4</td>
+                    <td>Version</td>
+                    <td>Protocol version (0x42423737 = "BB77")</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>33</td>
+                    <td>Public Key</td>
+                    <td>Compressed SEC1 public key</td>
+                </tr>
+                <tr>
+                    <td>37</td>
+                    <td>variable</td>
+                    <td>Signature</td>
+                    <td>DER-encoded ECDSA signature</td>
+                </tr>
+                <tr>
+                    <td>...</td>
+                    <td>variable</td>
+                    <td>Message</td>
+                    <td>Original message (UTF-8 bytes)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-impl">
+            <p class="callout-title">Implementation Note: Base64 Encoding</p>
+            <p>This demo uses base64 encoding for copy/paste convenience. Base64 is <strong>not part of BRC-77</strong> — it's a transport choice. The actual BRC-77 format is binary. Other implementations might use hex, raw bytes, or any other encoding suitable for their transport.</p>
+        </div>
+
+        <h3>Verification</h3>
+<pre><code class="language-typescript">import { SignedMessage } from '@bsv/sdk';
+
+// Parse and verify
+const signedMessage = SignedMessage.fromBinary(bytes);
+signedMessage.verify();  // throws on failure
+
+// Extract data
+const publicKey = signedMessage.signer;
+const message = signedMessage.message;</code></pre>
+
+        <hr>
+
+        <h2>Identity Client Implementation Details</h2>
+        
+        <div class="callout callout-impl">
+            <p class="callout-title">Implementation-Specific</p>
+            <p>The following are design decisions made for this demo. They are <strong>not BRC-77 requirements</strong>. Other identity clients could make entirely different choices.</p>
+        </div>
+
+        <h3>Key Derivation</h3>
+        <p>This demo derives a private key from a stored seed using HMAC-SHA256:</p>
+<pre><code>Input:  32-byte seed (from seed.bin)
+Label:  "IDENTITY_KEY_V1" (UTF-8)
+Output: HMAC-SHA256(seed, label) → 32-byte private key</code></pre>
+
+        <p>This approach is deterministic (same seed always produces same key) and allows for future derivation of additional keys using different labels.</p>
+
+        <h3>Seed Storage</h3>
+        <p>The seed is stored as a plain 32-byte file (<code>seed.bin</code>). This is intentionally simple for educational clarity. Production systems would encrypt the seed.</p>
+
+        <h3>CLI Commands</h3>
+<pre><code># Initialize new identity (creates seed.bin)
+npx ts-node identity-client.ts init
+
+# Show public key
+npx ts-node identity-client.ts pubkey
+
+# Sign a challenge message
+npx ts-node identity-client.ts sign "Sign in: 2025-12-24T12:34:56Z"</code></pre>
+
+        <p>The <code>sign</code> command outputs the signed message in base64 for easy copy/paste.</p>
+
+        <hr>
+
+        <h2>Application Integration Example</h2>
+
+<pre><code class="language-typescript">import { SignedMessage } from '@bsv/sdk';
+
+function verifyAuth(
+  signedMessageBase64: string,
+  expectedChallenge: string,
+  expectedPublicKey?: string  // optional: for stronger binding
+): string {
+  // Decode from base64 (demo transport choice)
+  const bytes = Buffer.from(signedMessageBase64, 'base64');
+  
+  // Parse BRC-77 message
+  const signedMessage = SignedMessage.fromBinary(bytes);
+  
+  // Verify signature
+  signedMessage.verify();
+  
+  // Check challenge matches
+  if (signedMessage.message !== expectedChallenge) {
+    throw new Error('Challenge mismatch');
+  }
+  
+  // Optional: verify it's from expected identity
+  if (expectedPublicKey && signedMessage.signer.toString() !== expectedPublicKey) {
+    throw new Error('Public key mismatch');
+  }
+  
+  // Return the public key (for session/account association)
+  return signedMessage.signer.toString();
+}</code></pre>
+
+        <hr>
+
+        <h2>Challenge Best Practices</h2>
+        <p>Applications should generate challenges that are:</p>
+        <ul>
+            <li><strong>Unique</strong>: Include timestamp or random value</li>
+            <li><strong>Time-bound</strong>: Short expiration window (e.g., 5 minutes)</li>
+            <li><strong>Scoped</strong>: Include application identifier to prevent cross-site use</li>
+        </ul>
+
+        <p>Example challenge format:</p>
+<pre><code>Sign in to MyApp
+Timestamp: 2025-12-24T12:34:56Z
+Nonce: 8f4a2c1b-9e3d-4a6f-b8c2-1d5e7f9a3b4c</code></pre>
+
+        <hr>
+
+        <h2>References</h2>
+
+        <h3>Standards</h3>
+        <ul>
+            <li><strong>BRC-77</strong>: Message Signature Creation and Verification</li>
+            <li><strong>secp256k1</strong>: The elliptic curve used (same as Bitcoin)</li>
+        </ul>
+
+        <h3>Documentation</h3>
+        <ul>
+            <li><a href="https://docs.bsvblockchain.org/">BSV SDK Documentation</a></li>
+            <li><a href="https://brc.dev/">BRC Specifications</a></li>
+        </ul>
+
+        <hr>
+
+        <h2>License</h2>
+        <p>ISC</p>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Learn <span class="logo-accent">BSV</span></div>
+            <span class="footer-text">Document Version 1.1 • Last Updated: 2025-12-25</span>
+        </div>
+    </footer>
+</body>
+</html>

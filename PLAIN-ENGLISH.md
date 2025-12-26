@@ -5,7 +5,7 @@ This project shows a simple but important idea:
 **An app can let you sign in without storing your password or login information.**
 
 Instead of creating an account and giving the app your details, you prove
-who you are by signing a message with a cryptographic key you control.
+you control a cryptographic key by signing a message.
 
 ---
 
@@ -21,7 +21,7 @@ This demo shows a different model:
 - The app does NOT store your login details
 - You prove access each time by signing a message locally
 
-The app only checks the proof — it doesn't keep your information.
+The app only checks the proof. It doesn't keep your information.
 
 ---
 
@@ -63,23 +63,23 @@ If anything was changed, it fails.
 
 This proves:
 - You control a cryptographic key
-- You are responding live to the app
-- The app is talking to the same entity as before
+- You are responding live to the app (not replaying an old signature)
+- If the app recorded your public key previously, it can verify you're the same entity
 
-This is called **authentication**.
+This is called **authentication**, in the cryptographic sense: proving you control what you claim to control.
 
 ---
 
 ## What This Does NOT Do
 
 This demo does NOT:
-- identify who you are
+- identify who you are in the real world
 - store your personal data
 - prove your age
 - prove you are human
 - charge you money
 
-Those are separate layers that can be added later.
+Those are separate layers that can be added later. This demo shows the foundational primitive only.
 
 ---
 
@@ -91,7 +91,7 @@ Because the app doesn't store your login information:
 - there's less data to leak
 
 Over time, this same idea can also reduce how much user data
-apps need to store at all — they can ask for proof instead
+apps need to store at all. They can ask for proof instead
 of collecting information.
 
 That larger idea is outside this demo,
